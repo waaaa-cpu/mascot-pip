@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>クマ</title>
+<style>
+  html, body { margin:0; height:100%; background:transparent; overflow:hidden;
+               font-family:"Segoe UI","Noto Sans JP",sans-serif; user-select:none; }
+  #stage { position:relative; width:100%; height:100%; cursor:grab; }
+  #stage:active { cursor:grabbing; }
+  video { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
+  #subtitle { position:absolute; left:8px; right:8px; bottom:10px; text-align:center;
+              font-weight:700; font-size:16px; color:#fff; text-shadow:0 1px 6px #000;
+              background:rgba(0,0,0,.45); border-radius:8px; padding:5px 8px; display:none; }
+  #menu { position:absolute; display:none; background:rgba(24,20,38,.95); color:#eee;
+          border:1px solid #6b5ca5; border-radius:10px; padding:6px; min-width:170px;
+          box-shadow:0 6px 24px rgba(0,0,0,.5); z-index:10; }
+  #menu button { display:block; width:100%; text-align:left; background:none; border:none;
+                 color:#eee; font-size:14px; padding:8px 10px; border-radius:6px; cursor:pointer; }
+  #menu button:hover { background:#3a2d63; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <video id="mascot" autoplay muted loop playsinline></video>
+    <div id="subtitle"></div>
+    <div id="menu">
+      <button id="demoBtn">デモ返事</button>
+      <button id="closeBtn">終了</button>
+    </div>
+  </div>
+<script>
+  const video = document.getElementById('mascot');
+  const subtitle = document.getElementById('subtitle');
+  const menu = document.getElementById('menu');
+  const stage = document.getElementById('stage');
+  const win = window.__TAURI__ && window.__TAURI__.window.getCurrentWindow();
+
+  function setClip(name, loop) {
+    if (!video.src.endsWith(name + '.webm')) video.src = name + '.webm';
+    video.loop = loop;
+    video.muted = true;
+    video.play().catch(() => {});
+  }
+  video.addEventListener('ended', () => setClip('idle', true));
+  setClip('idle', true);
+
+  // ドラッグでウィンドウ移動（左ボタン、メニュー上では無効）
+  stage.addEventListener('mousedown', e => {
+    if (e.button !== 0 || menu.contains(e.target)) return;
+    menu.style.display = 'none';
+    if (win) win.startDragging();
+  });
+  // ダブルクリックでデモ返事
+  stage.addEventListener('dblclick', () => demo());
+  // 右クリックメニュー
+  stage.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    menu.style.display = 'block';
+    menu.style.left = Math.min(e.clientX, innerWidth - 190) + 'px';
+    menu.style.top = Math.min(e.clientY, innerHeight - 150) + 'px';
+  });
+
+  function speak(text) {
+    return new Promise(resolve => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      const voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('ja'));
+      if (voice) u.voice = voice;
+      u.onend = resolve; u.onerror = resolve;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  }
+  async function playSegments(segments) {
+    for (const seg of segments) {
+      setClip(seg.motion === 'wave' ? 'wave' : 'idle', seg.motion !== 'wave');
+      subtitle.textContent = seg.text;
+      subtitle.style.display = 'block';
+      await speak(seg.text);
+    }
+    subtitle.style.display = 'none';
+    setClip('idle', true);
+  }
+  function demo() {
+    menu.style.display = 'none';
+    playSegments([
+      { text: 'やっほー、片岡さん！', motion: 'wave' },
+      { text: 'キャラだけ浮かんでるよ。ドラッグで動かせる。', motion: 'none' },
+    ]);
+  }
+  document.getElementById('demoBtn').addEventListener('click', demo);
+  document.getElementById('closeBtn').addEventListener('click', () => { if (win) win.close(); });
+</script>
+</body>
+</html>
