@@ -14,8 +14,8 @@ struct PlayerView: UIViewRepresentable {
         view.playerLayer.videoGravity = .resizeAspect
         view.backgroundColor = .black
 
-        if AVPictureInPictureController.isPictureInPictureSupported() {
-            let controller = AVPictureInPictureController(playerLayer: view.playerLayer)
+        if AVPictureInPictureController.isPictureInPictureSupported(),
+           let controller = AVPictureInPictureController(playerLayer: view.playerLayer) {
             controller.delegate = context.coordinator
             // ホーム画面へ出たときに自動でPiP化する（iOS 14.2+）。
             controller.canStartPictureInPictureAutomaticallyFromInline = true
