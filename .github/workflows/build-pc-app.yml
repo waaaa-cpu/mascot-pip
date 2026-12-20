@@ -1,0 +1,46 @@
+name: Build PC app (transparent mascot)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pc-app/**"
+      - ".github/workflows/build-pc-app.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Tauri CLI
+        working-directory: pc-app
+        run: npm install
+
+      - name: Build (no bundle)
+        working-directory: pc-app
+        shell: pwsh
+        run: |
+          npx tauri build --no-bundle 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE -ne 0) {
+            Select-String -Path build.log -Pattern "error" | Select-Object -First 20 | ForEach-Object { Write-Host "::error::$($_.Line)" }
+            exit 1
+          }
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item pc-app/src-tauri/target/release/mascot-pip-pc.exe dist/MascotPiP.exe
+          Compress-Archive -Path dist/MascotPiP.exe -DestinationPath MascotPiP-pc-portable.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MascotPiP-pc-portable
+          path: MascotPiP-pc-portable.zip
