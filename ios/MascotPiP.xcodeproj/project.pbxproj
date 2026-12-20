@@ -1,0 +1,276 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00000000000000000000000D /* MascotPiPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* MascotPiPApp.swift */; };
+		00000000000000000000000E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* ContentView.swift */; };
+		00000000000000000000000F /* MascotController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000003 /* MascotController.swift */; };
+		000000000000000000000010 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000004 /* PlayerView.swift */; };
+		000000000000000000000011 /* ClipPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* ClipPlayer.swift */; };
+		000000000000000000000012 /* ConversationServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000006 /* ConversationServer.swift */; };
+		000000000000000000000013 /* SpeechEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007 /* SpeechEngine.swift */; };
+		000000000000000000000014 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000008 /* Models.swift */; };
+		000000000000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* Assets.xcassets */; };
+		000000000000000000000016 /* idle.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* idle.mp4 */; };
+		000000000000000000000017 /* wave.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C /* wave.mp4 */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000018 /* MascotPiP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MascotPiP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000001 /* MascotPiPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotPiPApp.swift; sourceTree = "<group>"; };
+		000000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		000000000000000000000003 /* MascotController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotController.swift; sourceTree = "<group>"; };
+		000000000000000000000004 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		000000000000000000000005 /* ClipPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipPlayer.swift; sourceTree = "<group>"; };
+		000000000000000000000006 /* ConversationServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationServer.swift; sourceTree = "<group>"; };
+		000000000000000000000007 /* SpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechEngine.swift; sourceTree = "<group>"; };
+		000000000000000000000008 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		000000000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000000B /* idle.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = idle.mp4; sourceTree = "<group>"; };
+		00000000000000000000000C /* wave.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = wave.mp4; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00000000000000000000001A = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001B /* MascotPiP */,
+				00000000000000000000001D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000001B /* MascotPiP */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000001 /* MascotPiPApp.swift */,
+				000000000000000000000002 /* ContentView.swift */,
+				000000000000000000000003 /* MascotController.swift */,
+				000000000000000000000004 /* PlayerView.swift */,
+				000000000000000000000005 /* ClipPlayer.swift */,
+				000000000000000000000006 /* ConversationServer.swift */,
+				000000000000000000000007 /* SpeechEngine.swift */,
+				000000000000000000000008 /* Models.swift */,
+				000000000000000000000009 /* Info.plist */,
+				00000000000000000000000A /* Assets.xcassets */,
+				00000000000000000000001C /* Clips */,
+			);
+			path = MascotPiP;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001C /* Clips */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000B /* idle.mp4 */,
+				00000000000000000000000C /* wave.mp4 */,
+			);
+			path = Clips;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000018 /* MascotPiP.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000000001E /* MascotPiP */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000027 /* Build configuration list for PBXNativeTarget "MascotPiP" */;
+			buildPhases = (
+				00000000000000000000001F /* Sources */,
+				000000000000000000000021 /* Frameworks */,
+				000000000000000000000020 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MascotPiP;
+			productName = MascotPiP;
+			productReference = 000000000000000000000018 /* MascotPiP.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000019 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					00000000000000000000001E = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000026 /* Build configuration list for PBXProject "MascotPiP" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ja,
+				Base,
+			);
+			mainGroup = 00000000000000000000001A;
+			productRefGroup = 00000000000000000000001D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000000001E /* MascotPiP */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000020 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000015 /* Assets.xcassets in Resources */,
+				000000000000000000000016 /* idle.mp4 in Resources */,
+				000000000000000000000017 /* wave.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000001F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000000D /* MascotPiPApp.swift in Sources */,
+				00000000000000000000000E /* ContentView.swift in Sources */,
+				00000000000000000000000F /* MascotController.swift in Sources */,
+				000000000000000000000010 /* PlayerView.swift in Sources */,
+				000000000000000000000011 /* ClipPlayer.swift in Sources */,
+				000000000000000000000012 /* ConversationServer.swift in Sources */,
+				000000000000000000000013 /* SpeechEngine.swift in Sources */,
+				000000000000000000000014 /* Models.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000022 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		000000000000000000000024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MascotPiP/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+									"$(inherited)",
+									"@executable_path/Frameworks",
+								);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.mascot.agent.pip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000000000025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MascotPiP/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+									"$(inherited)",
+									"@executable_path/Frameworks",
+								);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.mascot.agent.pip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000026 /* Build configuration list for PBXProject "MascotPiP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000022 /* Debug */,
+				000000000000000000000023 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000027 /* Build configuration list for PBXNativeTarget "MascotPiP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000024 /* Debug */,
+				000000000000000000000025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000019 /* Project object */;
+}
