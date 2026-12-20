@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>クマ PiP（パソコン版）</title>
+<style>
+  body { margin:0; font-family:"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+         background:linear-gradient(180deg,#1a1626,#0d0b14); color:#eee;
+         display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px; }
+  .stage { position:relative; width:min(360px,90vw); }
+  video { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:16px; background:#000; display:block; }
+  #subtitle { position:absolute; left:12px; right:12px; bottom:14px; text-align:center;
+              font-weight:700; font-size:18px; text-shadow:0 1px 6px #000;
+              background:rgba(0,0,0,.45); border-radius:8px; padding:6px 10px; display:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  button { font-size:15px; padding:9px 18px; border-radius:999px; border:1px solid #6b5ca5;
+           background:#2a2145; color:#eee; cursor:pointer; }
+  button:hover { background:#3a2d63; }
+  button.primary { background:#6b5ca5; }
+  input { font-size:15px; padding:9px 14px; border-radius:999px; border:1px solid #444;
+          background:#17131f; color:#eee; width:min(280px,70vw); }
+  .note { color:#9a93b8; font-size:13px; text-align:center; max-width:420px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="mascot" autoplay muted loop playsinline></video>
+    <div id="subtitle"></div>
+  </div>
+  <div class="row">
+    <button class="primary" id="pipBtn">PiPで浮かせる</button>
+    <button id="demoBtn">デモ返事</button>
+  </div>
+  <div class="row">
+    <input id="input" placeholder="クマに話しかける">
+    <button id="sendBtn">送信</button>
+  </div>
+  <p class="note">「PiPで浮かせる」を押すと小窓になって、他のアプリの上に浮かびます。
+  小窓はドラッグで移動、角でサイズ変更できます。字幕はこのページ側だけに表示されます。</p>
+<script>
+  const video = document.getElementById('mascot');
+  const subtitle = document.getElementById('subtitle');
+  const input = document.getElementById('input');
+
+  const clipBase = location.protocol === 'file:' ? '' : '../ios/MascotPiP/Clips/';
+  function setClip(name, loop) {
+    if (!video.src.endsWith(name + '.mp4')) video.src = clipBase + name + '.mp4';
+    video.loop = loop;
+    video.muted = true;
+    video.play().catch(() => {});
+  }
+  video.addEventListener('ended', () => setClip('idle', true));
+  setClip('idle', true);
+
+  function speak(text) {
+    return new Promise(resolve => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      const voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('ja'));
+      if (voice) u.voice = voice;
+      u.onend = resolve; u.onerror = resolve;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  }
+
+  async function playSegments(segments) {
+    for (const seg of segments) {
+      setClip(seg.motion === 'wave' ? 'wave' : 'idle', seg.motion !== 'wave');
+      subtitle.textContent = seg.text;
+      subtitle.style.display = 'block';
+      await speak(seg.text);
+    }
+    subtitle.style.display = 'none';
+    setClip('idle', true);
+  }
+
+  document.getElementById('pipBtn').addEventListener('click', async () => {
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else await video.requestPictureInPicture();
+    } catch (e) { alert('PiPを開始できませんでした: ' + e.message); }
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', () => {
+    playSegments([
+      { text: 'やっほー、片岡さん！', motion: 'wave' },
+      { text: 'パソコン版のPiPテストだよ。作業の横に浮かんでるね。', motion: 'none' },
+    ]);
+  });
+
+  function send() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    playSegments([{ text: '「' + text + '」だね。まだデモだから、会話の本接続はこれからだよ。', motion: 'wave' }]);
+  }
+  document.getElementById('sendBtn').addEventListener('click', send);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
