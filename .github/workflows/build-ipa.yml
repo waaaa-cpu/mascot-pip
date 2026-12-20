@@ -20,14 +20,14 @@ jobs:
             -target MascotPiP \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedData \
+            SYMROOT=$PWD/build/Products \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_STYLE=Manual
 
       - name: Package IPA
         run: |
-          APP_PATH=$(find build/DerivedData -name "MascotPiP.app" -path "*Release-iphoneos*" | head -1)
+          APP_PATH=$(find build/Products -name "MascotPiP.app" -path "*Release-iphoneos*" | head -1)
           echo "App: $APP_PATH"
           mkdir -p build/Payload
           cp -r "$APP_PATH" build/Payload/
